@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recast: convert files privately in your browser</title>
+<meta name="description" content="Convert images, video, audio, documents, data, subtitles and archives. Free, no sign-up, and your files never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recast: convert files privately in your browser">
+<meta property="og:description" content="Convert images, video, audio, documents and more. Your files never leave your device.">
+<meta property="og:image" content="https://recast-ebon.vercel.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3426d9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Recast</a>
+  <nav><a href="/#formats">Formats</a><a href="/faq">Help</a><a href="/about">About</a></nav>
+</header>
+<main>
+  <section class="stage">
+    <div class="intro">
+      <h1 id="headline">Change any file into the one you need</h1>
+      <p id="sub">Images, video, audio, documents and more. Your files are converted on your own device and are never uploaded.</p>
+    </div>
+    <label class="drop" id="drop">
+      <input type="file" id="picker" multiple>
+      <span class="drop-title">Drop files here</span>
+      <span class="drop-note">or click to choose. You can also paste.</span>
+      <span class="button">Choose files</span>
+    </label>
+    <div class="queue" id="queue" hidden>
+      <div class="bar">
+        <label>Convert all to <select id="all"></select></label>
+        <details class="settings"><summary>Settings</summary>
+          <div class="panel">
+            <label>Quality <output id="qv">85</output><input type="range" id="quality" min="10" max="100" step="5" value="85"></label>
+            <label>Maximum width in pixels<input type="number" id="width" min="0" placeholder="Keep original"></label>
+            <label>Audio bitrate<select id="bitrate"><option>96</option><option>128</option><option selected>192</option><option>256</option><option>320</option></select></label>
+          </div>
+        </details>
+        <span class="grow"></span>
+        <button class="quiet" id="clear">Clear</button>
+        <button class="quiet" id="merge" hidden>Combine into one PDF</button>
+        <button class="quiet" id="zip" hidden>Download all</button>
+        <button class="button" id="go">Convert</button>
+      </div>
+      <ul id="files"></ul>
+    </div>
+    <p class="notice" id="notice" role="status"></p>
+  </section>
+
+  <section id="formats" class="board">
+    <h2>What can become what</h2>
+    <p><span id="count"></span> Pick a format to see everything it can turn into.</p>
+    <input type="search" id="search" placeholder="Search a format, such as heic or docx" aria-label="Search formats">
+    <div class="result" id="result" aria-live="polite"></div>
+    <div id="tiles"></div>
+  </section>
+
+  <section id="privacy" class="prose">
+    <h2>Your files stay with you</h2>
+    <p>Conversion happens inside this browser tab. The site has no upload server, no accounts, no analytics and no advertising. The hosting provider still sees ordinary web requests, such as your IP address.</p>
+    <p>The first time you convert a kind of file, your browser downloads the converter for it. Images need about 15 MB, audio and video about 30 MB, and documents about 60 MB.</p>
+  </section>
+
+  <section id="help" class="prose">
+    <h2>Help</h2>
+    <details><summary>Why is a large video slow or failing?</summary><p>Everything runs in your browser's memory. Files over a few hundred megabytes may fail, especially on phones. Use a computer and convert one large file at a time.</p></details>
+    <details><summary>Why does my PDF give no text?</summary><p>A scanned PDF holds pictures of pages, not text. Convert it to PNG or JPG instead.</p></details>
+    <details><summary>Will a PDF look the same in Word?</summary><p>No. The text, headings and bullet lists are carried over so you can edit them, but images, tables, columns and exact layout are not.</p></details>
+    <details><summary>Will a converted document look identical?</summary><p>Text, headings, lists, links and tables carry over. Exact page layout and fonts may not.</p></details>
+    <details><summary>Does it work offline?</summary><p>Once a converter has been downloaded it is kept by your browser, so that kind of conversion works without a connection.</p></details>
+  </section>
+</main>
+<footer>
+  <a class="creator" href="https://yurideraven.github.io/" target="_blank" rel="noopener">
+    <img src="/creator-small.webp" alt="Yuri Olorunfemi" width="48" height="48">
+    <span>Built by Yuri Olorunfemi<small>See my portfolio</small></span>
+  </a>
+  <div class="links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  <details class="popular"><summary>Popular conversions</summary><div class="links"><!--conversions--></div></details>
+  <p>Recast is open source under the GPL. It is built with ImageMagick, FFmpeg, Pandoc and PDF.js.</p>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
